@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: tracerpro_postgres
+    environment:
+      POSTGRES_DB: tracepro
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5433:5432"
+    volumes:
+      - tracerpro_postgres_data:/var/lib/postgresql/data
+    restart: always
+
+  redis:
+    image: redis:7-alpine
+    container_name: tracerpro_redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - tracerpro_redis_data:/data
+    restart: always
+
+volumes:
+  tracerpro_postgres_data:
+  tracerpro_redis_data:
